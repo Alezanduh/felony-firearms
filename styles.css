@@ -93,7 +93,7 @@ section[id] { scroll-margin-top: 56px; }
 }
 .nav.solid { background: var(--pine); box-shadow: 0 1px 0 var(--rule-dark); }
 .brand { font-family: var(--display); font-size: 1.5rem; text-decoration: none; }
-.nav nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); font-size: 0.92rem; }
+.nav nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); font-family: var(--display); font-size: 1.05rem; }
 .nav nav a { text-decoration: none; }
 .nav nav a:hover { text-decoration: underline; }
 .nav .nav-button { background: var(--cream); color: var(--pine); padding: 6px 14px; border-radius: 2px; }
@@ -466,7 +466,7 @@ summary { cursor: pointer; font-weight: 500; font-size: 0.92rem; color: var(--um
 .steps li { counter-increment: step; position: relative; padding: 16px 0 16px 44px; border-top: 1px solid var(--rule-dark); }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: 13px; font-size: 1.4rem; font-weight: 600; color: var(--khaki); }
 .pairs figure { display: flex; justify-content: center; }
-.pairs img { display: block; width: 100%; max-width: 440px; height: auto; border-radius: 2px; }
+.pairs img { display: block; width: 100%; max-width: 440px; height: auto; border: 1px solid var(--khaki); border-radius: 2px; }
 
 /* ---------- conclusion and footer ---------- */
 
