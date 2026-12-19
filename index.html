@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Felony Firearm in Wayne County</title>
+  <meta name="description" content="How an add-on gun charge shapes plea deals and prison time in Wayne County, Michigan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/frj7lxz.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top">cicero</a>
+    <nav aria-label="Sections">
+      <a href="#charge">Charge</a>
+      <a href="#map">Case Mapping</a>
+      <a href="#cases">Example Case</a>
+      <a href="#analysis">Analysis</a>
+      <a class="nav-button" href="#conclusion">Conclusion</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- Title -->
+    <section class="hero" id="top">
+      <!-- One handcuff, built on a single horizontal axis (y = 350) and mirrored about x = 350, then tilted as a group. -->
+      <svg class="cuffs" viewBox="0 0 700 700" aria-hidden="true" focusable="false">
+        <g transform="rotate(-28 350 350)">
+          <circle pathLength="1" cx="150" cy="350" r="110"/>
+          <circle pathLength="1" cx="150" cy="350" r="80"/>
+          <circle pathLength="1" cx="550" cy="350" r="110"/>
+          <circle pathLength="1" cx="550" cy="350" r="80"/>
+          <rect pathLength="1" x="22" y="328" width="36" height="44" rx="6"/>
+          <rect pathLength="1" x="642" y="328" width="36" height="44" rx="6"/>
+          <rect pathLength="1" x="242" y="328" width="36" height="44" rx="6"/>
+          <rect pathLength="1" x="422" y="328" width="36" height="44" rx="6"/>
+          <rect pathLength="1" x="284" y="338" width="40" height="24" rx="12"/>
+          <rect pathLength="1" x="330" y="338" width="40" height="24" rx="12"/>
+          <rect pathLength="1" x="376" y="338" width="40" height="24" rx="12"/>
+        </g>
+      </svg>
+      <h1>
+        <span class="visually-hidden">Wayne County Weapons </span>
+        <span class="word">Felony</span>
+        <span class="word">Firearm</span>
+      </h1>
+      <div class="hero-intro">
+        <p>Prosecutorial leverage and sentencing disparities in weapons felony firearm cases in Wayne County, Michigan.</p>
+        <a class="button" href="#analysis">See the findings</a>
+      </div>
+    </section>
+
+    <!-- The charge and the general problem -->
+    <section class="band cream" id="charge">
+      <div class="wrap">
+        <div class="split">
+          <h2>Having a gun during a felony is a <b>second felony</b></h2>
+          <div class="prose">
+            <p>Michigan law makes it a separate crime to carry or possess a firearm while committing or attempting a felony. It is called <strong>felony firearm</strong> (MCL 750.227b)<sup class="cite"><a href="#ref-statute" aria-label="Source 11">11</a></sup>, and its prison term is set by statute.<sup class="cite"><a href="#ref-heumann-loftin" aria-label="Source 4">4</a>, <a href="#ref-safe-just-blog" aria-label="Source 8">8</a></sup></p>
+          </div>
+        </div>
+
+        <ol class="terms">
+          <li><span class="term">2 years</span><span>First conviction</span></li>
+          <li><span class="term">5 years</span><span>Second conviction</span></li>
+          <li><span class="term">10 years</span><span>Third conviction or later</span></li>
+        </ol>
+
+        <div class="fine-print">
+          <p>The term is added to the sentence for the underlying felony and served first. A judge cannot suspend it, and there is no probation or parole while serving it.</p>
+          <p>The charge cannot be added to four weapons offenses, including carrying a concealed weapon.</p>
+        </div>
+
+        <div class="split why">
+          <div>
+            <h3>Easy to add, with heavy consequences</h3>
+            <div class="prose">
+              <p>Felony firearm can be attached to almost any felony case where a gun is present, <strong>even if the gun played no part</strong> in what happened or is <strong>legally owned</strong>.</p>
+              <p>A conviction means prison time, even when the judge gives only probation for the underlying offense.</p>
+            </div>
+          </div>
+          <ul class="facts">
+            <li><span class="figure" data-stat="wffShare">19%</span><p>of the criminal cases we studied include a felony firearm charge.</p></li>
+            <li><span class="figure">10,000+</span><p>people in Michigan prisons were serving a felony firearm sentence in October 2018.</p></li>
+            <li><span class="figure">53%</span><p>of them were convicted in Wayne County, which has 17.5% of the state's residents. <a href="https://safeandjustmi.org/wp-content/uploads/2020/10/The_Problems_of_Mandatory_Sentencing.pdf">Safe &amp; Just Michigan, 2020</a><sup class="cite"><a href="#ref-safe-just-report" aria-label="Source 12">12</a></sup></p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crime map: behavior in crime-map.js, data built by crime/build_crime_data.py -->
+    <section class="band moss" id="map">
+      <div class="wrap wide">
+        <h2>Where it happens</h2>
+        <p class="lead">Offenses reported to Detroit police from January 1st, 2017 through <span id="crime-updated">December 7, 2026</span>. Choose what to show, then select a dot or neighborhood to read what was reported there.</p>
+        <p class="crime-aside">Police reports do not record the statute of the crime, only category. The closest category to Felony Firearm is Weapons offenses.</p>
+
+        <div class="crime-app cream" id="crime-map">
+          <div class="crime-bar">
+            <div class="crime-field">
+              <span>View</span>
+              <div class="crime-segment" role="group" aria-label="View">
+                <button type="button" data-view="places" aria-pressed="true">Intersections</button>
+                <button type="button" data-view="hoods" aria-pressed="false">Neighborhood density</button>
+              </div>
+            </div>
+            <div class="crime-field">
+              <span>Years</span>
+              <div class="crime-years">
+                <label class="crime-select"><span class="visually-hidden">From year</span><select id="crime-from"></select></label>
+                <span>to</span>
+                <label class="crime-select"><span class="visually-hidden">To year</span><select id="crime-to"></select></label>
+              </div>
+            </div>
+            <div class="crime-field">
+              <span>Offenses</span>
+              <div class="crime-segment" role="group" aria-label="Offenses">
+                <button type="button" data-preset="all" aria-pressed="true">All</button>
+                <button type="button" data-preset="weapons" aria-pressed="false">Weapons only</button>
+                <button type="button" data-preset="none" aria-pressed="false">None</button>
+              </div>
+            </div>
+            <p id="crime-status" role="status">Loading reports…</p>
+          </div>
+
+          <details class="crime-filters" id="crime-filters">
+            <summary>Offense categories</summary>
+            <div id="crime-categories"></div>
+          </details>
+
+          <div class="crime-stage">
+            <div id="crime-canvas" role="region" aria-label="Map of reported offenses in Detroit"></div>
+            <div class="crime-legend" id="crime-key"></div>
+            <aside class="crime-panel" id="crime-panel" hidden></aside>
+          </div>
+
+          <div class="crime-top">
+            <h3 id="crime-top-title">Intersections with the most reports</h3>
+            <ol id="crime-busiest"></ol>
+          </div>
+        </div>
+
+        <p class="crime-note">Each dot is an intersection: the city moves every report to the nearest one to protect privacy. One incident can include several offenses. Reports marked unfounded are left out. These are <i>police reports</i>, not charges or convictions. Data is only present for the City of Detroit boundaries, not all of Wayne County. Sources: City of Detroit, <a href="https://detroitdata.org/dataset/rms-crime-incidents">RMS Crime Incidents</a><sup class="cite"><a href="#ref-detroit-crime" aria-label="Source 13">13</a></sup> and <a href="https://detroitdata.org/dataset/current-city-of-detroit-neighborhoods">neighborhood boundaries</a><sup class="cite"><a href="#ref-detroit-neighborhoods" aria-label="Source 14">14</a></sup>.</p>
+      </div>
+    </section>
+
+    <!-- Case comparison -->
+    <section class="band cream" id="cases">
+      <div class="wrap">
+        <h2><b></b>Case Study:</b> Sentencing Disparities</h2>
+        <p class="lead">Both people were charged with two counts of assault with a dangerous weapon. One also faced two counts of felony firearm.</p>
+
+        <div class="dockets">
+          <article class="docket">
+            <h3>With felony firearm</h3>
+            <table>
+              <thead><tr><th scope="col">Count</th><th scope="col">Charge</th><th scope="col">Outcome</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Assault with a dangerous weapon</td><td>Pled guilty</td></tr>
+                <tr><td>2</td><td>Assault with a dangerous weapon</td><td>Dismissed</td></tr>
+                <tr class="added"><td>3</td><td>Felony firearm</td><td>Pled guilty</td></tr>
+                <tr class="added"><td>4</td><td>Felony firearm</td><td>Dismissed</td></tr>
+              </tbody>
+            </table>
+            <dl class="sentence">
+              <div class="bars-time with"><dt>Behind bars</dt><dd>2 years</dd></div>
+              <div><dt>Probation</dt><dd>3 years</dd></div>
+            </dl>
+          </article>
+
+          <article class="docket">
+            <h3>Without felony firearm</h3>
+            <table>
+              <thead><tr><th scope="col">Count</th><th scope="col">Charge</th><th scope="col">Outcome</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Assault with a dangerous weapon</td><td>Pled guilty</td></tr>
+                <tr><td>2</td><td>Assault with a dangerous weapon</td><td>Dismissed</td></tr>
+                <tr><td class="none" colspan="3">No felony firearm charge</td></tr>
+              </tbody>
+            </table>
+            <dl class="sentence">
+              <div class="bars-time"><dt>Behind bars</dt><dd>0 days</dd></div>
+              <div><dt>Probation</dt><dd>2 years</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="difference">
+          <h3>The difference</h3>
+          <p><strong>+2 years</strong> behind bars for the person charged with felony firearm</p>
+          <p><strong>+1 year</strong> of probation on top of that</p>
+        </div>
+        <p class="note">A representative pair generated by pairing algorithm. One pair is only an illustration; the full comparison is below.</p>
+      </div>
+    </section>
+
+    <!-- Analysis -->
+    <section class="band umber" id="analysis">
+      <div class="wrap">
+        <h2>Analysis</h2>
+        <p class="question">How do prosecutors use felony firearm charges as leverage in plea bargaining, and how does that inflate time behind bars for less serious cases?</p>
+        <div class="glossary">
+          <div>
+            <h3>What is a plea bargain?</h3>
+            <p>A deal. The defendant agrees to plea guilty, and in return the prosecutor drops or reduces some of the charges.</p>
+          </div>
+          <div>
+            <h3>What is a charge class?</h3>
+            <p>Michigan ranks felonies by "class" seriousness. M1 and M2 denote murder; other charges are ranked in seriousness A - H.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cream" id="method">
+      <div class="wrap">
+        <h2>Methodology</h2>
+        <ol class="funnel">
+          <li>
+            <div class="funnel-text"><h3>Collect the records</h3><p>Scraped criminal cases from Wayne County, which includes Detroit.</p></div>
+            <div class="funnel-bar"><span data-funnel="cases"></span></div>
+          </li>
+          <li>
+            <div class="funnel-text"><h3>Filter for charge</h3><p>Cases that included a felony firearm charge.</p></div>
+            <div class="funnel-bar"><span data-funnel="wff_charged_all"></span></div>
+          </li>
+          <li>
+            <div class="funnel-text"><h3>Keep finished cases</h3><p>Those that had a sentence, or ended without a conviction.</p></div>
+            <div class="funnel-bar"><span data-funnel="wff_charged_closed"></span></div>
+          </li>
+          <li>
+            <div class="funnel-text"><h3>Pair and compare</h3><p>Cases charged 2020 to 2023 that we could pair with a similar case without the charge.</p></div>
+            <div class="funnel-bar"><span data-funnel="matched"></span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band cream ruled" id="findings">
+      <div class="wrap">
+
+        <article class="finding finding-waffle">
+          <div class="finding-head">
+            <h2>Only 24% of felony firearm cases end in a felony firearm conviction</h2>
+            <p>Most of the time the charge is dropped or dismissed. Each square is one case out of every 100 finished cases that carried it.</p>
+            <ul class="legend legend-stacked" id="waffle-legend"></ul>
+            <p class="note" id="waffle-note"></p>
+          </div>
+          <div class="waffle" id="waffle" role="img"></div>
+        </article>
+
+        <article class="finding">
+          <div class="finding-head">
+            <h2>Conviction rates differ sharply across the most common charges</h2>
+            <p>Conviction rate on <i>total charges</i>. Only <b>13%</b> of felony firearm counts end in a conviction. The prior 24% is by case, not by charge.</p>
+          </div>
+          <div class="controls" role="group" aria-label="Sort the charges">
+            <button type="button" data-sort="cases" aria-pressed="true">Most common</button>
+            <button type="button" data-sort="convicted" aria-pressed="false">Most often convicted</button>
+          </div>
+          <ul class="legend" id="outcome-legend"></ul>
+          <div id="charges" class="charges"></div>
+          <p class="note">The 20 most common charges in finished cases, as a share of counts with a recorded outcome.</p>
+          <p class="note">Fugitive from justice is an extradition matter: only 18 of its counts have a recorded outcome.</p>
+        </article>
+
+        <article class="finding">
+          <div class="finding-head">
+            <h2>More charges, more pleas</h2>
+            <p>With one charge, 48% of cases end in a guilty plea. With two or more, it's 75% and pleading as charged continues decreasing with number of charges.</p>
+          </div>
+          <ul class="legend" id="plea-legend"></ul>
+          <div class="columns" id="plea-columns"></div>
+          <p class="note">Finished cases by number of charges filed. A case with one charge has nothing to be "pled down" from.</p>
+          <details><summary>See the numbers</summary><div class="table-scroll" id="plea-table"></div></details>
+        </article>
+
+        <article class="finding">
+          <div class="finding-head">
+            <h2>Felony firearm cases more often end with a charge dropped in a plea deal</h2>
+            <p>The gap is widest in less serious cases. But look at why: felony firearm always arrives as a second charge, while many other cases have only one, leaving nothing to drop.</p>
+          </div>
+          <div class="controls" role="group" aria-label="Which cases to compare">
+            <button type="button" data-deals="all" aria-pressed="true">All finished cases</button>
+            <button type="button" data-deals="multi" aria-pressed="false">Only cases with 2 or more charges</button>
+          </div>
+          <p class="takeaway" id="deals-takeaway" aria-live="polite"></p>
+          <ul class="legend">
+            <li><i class="dot ff"></i>Felony firearm charge</li>
+            <li><i class="dot other"></i>No felony firearm charge</li>
+          </ul>
+          <div class="dumbbells" id="deals"></div>
+          <p class="note">A plea deal here means a recorded plea reduction, or a charge dismissed the same day another was convicted. Bold gaps are statistically significant (two-proportion z-test, p &lt; 0.05). Faded rows have fewer than 30 felony firearm cases. Classes H and X are not shown.</p>
+          <details><summary>See the numbers</summary><div class="table-scroll" id="deals-table"></div></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- The pairs approach -->
+    <section class="band pine" id="matching">
+      <div class="wrap pairs">
+        <div>
+          <h2>Comparing cases using pairings</h2>
+          <p class="lead">To measure the impact of the charge itself matters, we paired each felony firearm case with a similar case without it.</p>
+          <ol class="steps">
+            <li><strong>Describe each case</strong> engineer features of case at time of charge, such as the number and seriousness of the charges.</li>
+            <li><strong>Inject subjective weights,</strong> so that "similar" reflects what a humanistic interpretation of case similarity.</li>
+            <li><strong>Match each case to its nearest neighbor</strong> (NN) among cases with the same main offense. Cut poor matches - the least similar 10% of pairs are thrown out.</li>
+          </ol>
+        </div>
+        <figure>
+          <img src="images/pairs-diagram.png" width="934" height="1164" loading="lazy"
+               alt="Cases plotted as points in a space with several axes. Each case with the felony firearm charge, drawn as an orange ring, is joined by a line to its closest case without the charge, drawn as a blue ring. One long pair is marked with an orange X as an excluded match.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band cream" id="confinement">
+      <div class="wrap">
+        <article class="finding">
+          <div class="finding-head">
+            <h2>Felony firearm adds time behind bars mainly in mid-level felonies</h2>
+            <p>Compared with matched cases, class B, D and E felonies show clear increases. In the most serious cases, where sentences are already long, the charge makes no clear difference.</p>
+          </div>
+          <div class="controls" role="group" aria-label="What to measure">
+            <button type="button" data-measure="any_confinement" aria-pressed="true">Chance of confinement</button>
+            <button type="button" data-measure="confinement_days" aria-pressed="false">Average confinement days</button>
+          </div>
+          <ul class="legend">
+            <li><i class="dot ff"></i>Felony Firearm Charge</li>
+            <li><i class="dot other"></i>Matched Cases Without</li>
+          </ul>
+          <div class="dumbbells" id="confinement-chart"></div>
+          <p class="note">Rows are the most serious charge other than felony firearm. Gaps are adjusted for remaining differences within pairs; bold gaps have a 95% interval that excludes zero. Faded rows have fewer than 30 felony firearm cases. Life sentences are left out. The days view uses a log scale, so short and long sentences both stay visible.</p>
+          <details><summary>See the numbers</summary><div class="table-scroll" id="confinement-table"></div></details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="band pine" id="conclusion">
+      <div class="wrap">
+        <h2>Conclusion</h2>
+
+        <div class="takeaways">
+          <div class="takeaway">
+            <h3>An uneven impact on plea deals</h3>
+            <p>Because it stacks on top of another felony, the charge hands prosecutors <strong>extra leverage</strong>: one more thing to trade. That matters most in less serious cases, which otherwise often have only one charge.<sup class="cite"><a href="#ref-crespo" aria-label="Source 2">2</a>, <a href="#ref-harvard-note" aria-label="Source 3">3</a>, <a href="#ref-peterson" aria-label="Source 7">7</a>, <a href="#ref-wright" aria-label="Source 10">10</a></sup></p>
+          </div>
+          <div class="takeaway">
+            <h3>A disproportionate impact on confinement</h3>
+            <p>The added time <strong>falls unevenly</strong>. It shows up in mid-level felonies, where a felony firearm charge holds more weight than it does in the most serious ones.<sup class="cite"><a href="#ref-kellner" aria-label="Source 5">5</a>, <a href="#ref-nellis" aria-label="Source 6">6</a>, <a href="#ref-walker-mezuk" aria-label="Source 9">9</a></sup></p>
+          </div>
+        </div>
+
+        <div class="closing">
+          <p class="verdict">Law is supposed to be objective, but this common and consequential charge is not applied consistently.<sup class="cite"><a href="#ref-safe-just-blog" aria-label="Source 8">8</a></sup> The Supreme Court describes a plea deal as "mutuality of advantage", when in reality through predatory charges, such as felony firearms, it provides disproportinate benefit to prosecutors. </p>
+          <blockquote class="pullquote">
+            <p>“[Prosecutors] hoping instead to obtain only their preferred sentence, in the most efficient way possible. This asymmetry allows prosecutors to trade away “extra” years of incarceration that the defendant desperately wants to avoid but that the prosecutor doesn’t particularly value”</p>
+            <footer>(<a href="#ref-crespo">Crespo, 1312</a>)</footer>
+          </blockquote>
+          <p class="verdict">and it is through this framework that it functions.</p>
+        </div>
+
+        <div class="limits">
+          <h3>What this does not show</h3>
+          <p>These are comparisons between charged cases, not proof of cause. Prosecutors choose who is charged with felony firearm, and our matching can only account for what appears in the court record.<sup class="cite"><a href="#ref-blair-krinsky" aria-label="Source 1">1</a>, <a href="#ref-wright" aria-label="Source 10">10</a></sup></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band cream" id="works">
+      <div class="wrap works">
+        <h2>Works cited</h2>
+        <h3>Research and commentary</h3>
+        <ol>
+            <li id="ref-blair-krinsky" data-n="1">Blair, Rebecca, and Miriam Aroni Krinsky. <a href="https://www.law.georgetown.edu/american-criminal-law-review/aclr-online/volume-61/why-attacks-on-prosecutorial-discretion-are-attacks-on-democracy/">&ldquo;Why Attacks on Prosecutorial Discretion Are Attacks on Democracy.&rdquo;</a> <cite>American Criminal Law Review Online</cite>, vol. 61, 2024.</li>
+            <li id="ref-crespo" data-n="2">Crespo, Andrew Manuel. <a href="https://columbialawreview.org/wp-content/uploads/2018/06/Crespo_The-Hidden-Law-Of-Plea-Bargaining.pdf">&ldquo;The Hidden Law of Plea Bargaining.&rdquo;</a> <cite>Columbia Law Review</cite>, vol. 118, 2018, pp. 1303&ndash;1424.</li>
+            <li id="ref-harvard-note" data-n="3"><a href="https://harvardlawreview.org/print/vol-136/stacked-where-criminal-charge-stacking-happens-and-where-it-doesnt/">&ldquo;Stacked: Where Criminal Charge Stacking Happens and Where It Doesn&rsquo;t.&rdquo;</a> Note. <cite>Harvard Law Review</cite>, vol. 136, 2023, p. 1390.</li>
+            <li id="ref-heumann-loftin" data-n="4">Heumann, Milton, and Colin Loftin. <a href="https://www.cambridge.org/core/journals/law-and-society-review/article/mandatory-sentencing-and-the-abolition-of-plea-bargaining-the-michigan-felony-firearm-statute/4098FE25E69FCA37623C0DD63B733B2C">&ldquo;Mandatory Sentencing and the Abolition of Plea Bargaining: The Michigan Felony Firearm Statute.&rdquo;</a> <cite>Law &amp; Society Review</cite>, vol. 13, no. 2, 1979, pp. 393&ndash;430.</li>
+            <li id="ref-kellner" data-n="5">Kellner, Matt. <a href="https://yalelawjournal.org/forum/excessive-sentencing-reviews">&ldquo;Excessive Sentencing Reviews: Eighth Amendment Substance and Procedure.&rdquo;</a> <cite>Yale Law Journal Forum</cite>, vol. 132, 10 Oct. 2022.</li>
+            <li id="ref-nellis" data-n="6">Nellis, Ashley. <a href="https://www.sentencingproject.org/fact-sheet/how-mandatory-minimums-perpetuate-mass-incarceration-and-what-to-do-about-it/">&ldquo;How Mandatory Minimums Perpetuate Mass Incarceration and What to Do About It.&rdquo;</a> The Sentencing Project, 12 Nov. 2026.</li>
+            <li id="ref-peterson" data-n="7">Peterson, Matthew. <a href="https://mwpetersonlaw.com/charge-stacking-in-massachusetts/">&ldquo;Charge Stacking: One Incident, Multiple Overlapping Crimes.&rdquo;</a> Law Office of Matthew W. Peterson, 22 Oct. 2026.</li>
+            <li id="ref-safe-just-blog" data-n="8">Safe &amp; Just Michigan. <a href="https://safeandjustmi.org/2020/10/15/the-disparities-of-the-michigan-felony-firearm-law/">&ldquo;The Disparities of the Michigan Felony Firearm Law.&rdquo;</a> 15 Oct. 2020.</li>
+            <li id="ref-walker-mezuk" data-n="9">Walker, Lauryn S., and Briana Mezuk. <a href="https://deepblue.lib.umich.edu/items/49568c16-bcb1-425f-af56-9e3c8aa7bbc0">&ldquo;Mandatory Minimum Sentencing Policies and Cocaine Use in the U.S., 1985&ndash;2013.&rdquo;</a> <cite>BMC International Health and Human Rights</cite>, vol. 18, no. 1, 2018, article 43.</li>
+            <li id="ref-wright" data-n="10">Wright, Megan S., Shima Baradaran Baughman, and Christopher Robertson. <a href="https://scholarship.law.bu.edu/faculty_scholarship/1182/">&ldquo;Inside the Black Box of Prosecutor Discretion.&rdquo;</a> <cite>U.C. Davis Law Review</cite>, vol. 55, no. 4, 2022, p. 2133.</li>
+        </ol>
+        <h3>Law and data</h3>
+        <ol>
+            <li id="ref-statute" data-n="11">Michigan Compiled Laws &sect;&nbsp;750.227b. <a href="https://legislature.mi.gov/documents/mcl/pdf/MCL-750-227B.pdf">Possession of firearm when committing or attempting to commit felony.</a></li>
+            <li id="ref-safe-just-report" data-n="12">Mahar, Anne, and John S. Cooper. <a href="https://safeandjustmi.org/wp-content/uploads/2020/10/The_Problems_of_Mandatory_Sentencing.pdf"><cite>The Problems of Mandatory Sentencing: The Troubling Legacy of Michigan&rsquo;s Felony Firearm Law.</cite></a> Safe &amp; Just Michigan, 8 Oct. 2020.</li>
+            <li id="ref-detroit-crime" data-n="13">City of Detroit. <a href="https://detroitdata.org/dataset/rms-crime-incidents"><cite>RMS Crime Incidents.</cite></a> Detroit Police Department, Detroit Open Data Portal. Data through 7 Dec. 2026.</li>
+            <li id="ref-detroit-neighborhoods" data-n="14">City of Detroit. <a href="https://detroitdata.org/dataset/current-city-of-detroit-neighborhoods"><cite>Current City of Detroit Neighborhoods.</cite></a> Detroit Open Data Portal.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="brand">cicero</span>
+      <p>Based on <span data-stat="cases">31,630</span> Wayne County criminal case records. Statute text: <a href="https://legislature.mi.gov/documents/mcl/pdf/MCL-750-227B.pdf">MCL 750.227b</a>.</p>
+      <!-- Add your name, your role on the project, and portfolio links here. -->
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <noscript><p class="noscript">The charts need JavaScript turned on.</p></noscript>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="crime-map.js"></script>
+</body>
+</html>
